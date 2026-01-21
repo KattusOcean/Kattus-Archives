@@ -2,30 +2,31 @@ package main.java.com.kattus.app.domain.entities;
 
 public class Book {
 
-    private String ISBN = "";
-    private String title = "";
-    private String author = "";
-    private String genre = "";
-    private String date = "";
+    private String isbn;
+    private String title;
+    private String author = "Unknown";
+    private String genre = "Unknown";
+    private String date = "Unknown";
 
-    public Book(String ISBN) {
-        this.ISBN = ISBN;
+    public Book(String isbn, String title) {
+        this.isbn = isbn;
+        this.title = title;
     }
 
-    public Book(String ISBN, String title, String author, String genre, String date) {
-        this.ISBN = ISBN;
+    public Book(String isbn, String title, String author, String genre, String date) {
+        this.isbn = isbn;
         this.title = title;
         this.author = author;
         this.genre = genre;
         this.date = date;
     }
 
-    public String getISBN() {
-        return ISBN;
+    public String getIsbn() {
+        return isbn;
     }
 
-    public void setISBN(String ISBN) {
-        this.ISBN = ISBN;
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
     }
 
     public String getTitle() {
@@ -62,7 +63,7 @@ public class Book {
 
     @Override
     public String toString() {
-        return "ISBN = " + ISBN + " | Title = " + title +  " | Author = " + author +
+        return "ISBN = " + isbn + " | Title = " + title +  " | Author = " + author +
                 " | Genre = " + genre + " | Date = " + date;
     }
 }
