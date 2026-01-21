@@ -7,7 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class BookRepositoryJDBC {
+public class BookRepositoryJDBC implements BookDao {
 
     /* ===== INSERT METHODS ===== */
     public void insertBook(String isbn, String title, String author, String genre) throws SQLException {
