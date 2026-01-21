@@ -8,7 +8,7 @@ public class Main {
     static void main() {
         try {
             BookRepositoryJDBC bookRepo = new BookRepositoryJDBC();
-            bookRepo.searchBook("1234567890");
+            bookRepo.searchBookByGenre("Mystery");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }

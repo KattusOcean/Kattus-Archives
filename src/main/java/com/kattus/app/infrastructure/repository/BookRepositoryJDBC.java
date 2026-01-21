@@ -83,7 +83,7 @@ public class BookRepositoryJDBC {
     }
 
     public void searchBookByTitle(String title) throws SQLException {
-        String sql = "SELECT * FROM book WHERE title LIKE ?";
+        String sql = "SELECT * FROM archives_space.book WHERE title LIKE ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, title);
@@ -101,7 +101,7 @@ public class BookRepositoryJDBC {
     }
 
     public void searchBookByAuthor(String author) throws SQLException {
-        String sql = "SELECT * FROM book WHERE author LIKE ?";
+        String sql = "SELECT * FROM archives_space.book WHERE author LIKE ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, author);
@@ -119,7 +119,7 @@ public class BookRepositoryJDBC {
     }
 
     public void searchBookByGenre(String genre) throws SQLException {
-        String sql = "SELECT * FROM book WHERE genre LIKE ?";
+        String sql = "SELECT * FROM archives_space.book WHERE genre LIKE ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, genre);
