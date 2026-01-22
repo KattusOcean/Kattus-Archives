@@ -1,13 +1,11 @@
 package main.java.com.kattus.app.domain.validations;
 
-import main.java.com.kattus.app.infrastructure.db.DbConnection;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class BookValidations {
+public class BookValidation {
     public boolean bookExists(Connection conn, String isbn) throws SQLException {
 
         String sql = "SELECT COUNT(*) FROM archives_space.book WHERE isbn = ?";

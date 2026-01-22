@@ -1,7 +1,7 @@
 package main.java.com.kattus.app.infrastructure.repository;
 
-import main.java.com.kattus.app.domain.entities.Book;
-import main.java.com.kattus.app.domain.validations.BookValidations;
+import main.java.com.kattus.app.domain.exceptions.BookExistsException;
+import main.java.com.kattus.app.domain.validations.BookValidation;
 import main.java.com.kattus.app.infrastructure.db.DbConnection;
 
 import java.sql.*;
@@ -18,15 +18,10 @@ public class BookRepositoryJDBC implements BookDao {
             ps.setString(3, author);
             ps.setString(4, genre);
 
-            BookValidations bv = new BookValidations();
-            if(bv.bookExists(conn, title)) {
-                throw new IllegalArgumentException();
-            } else {
-                try {
-                    ps.executeUpdate();
-                } catch (SQLIntegrityConstraintViolationException e) {
-                    System.out.println("ISBN must be unique | " + e.getMessage());
-                }
+            try {
+                ps.executeUpdate();
+            } catch (SQLIntegrityConstraintViolationException e) {
+                System.out.println("ISBN must be unique | " + e.getMessage());
             }
         }
     }
@@ -38,7 +33,10 @@ public class BookRepositoryJDBC implements BookDao {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newTitle);
             ps.setString(2, isbn);
-            ps.executeUpdate();
+
+            BookValidation bv = new BookValidation();
+            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
+            else { System.out.println("Couldn't find the provided ISBN "); }
         }
     }
 
@@ -48,7 +46,10 @@ public class BookRepositoryJDBC implements BookDao {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newAuthor);
             ps.setString(2, isbn);
-            ps.executeUpdate();
+
+            BookValidation bv = new BookValidation();
+            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
+            else { System.out.println("Couldn't find the provided ISBN "); }
         }
     }
 
@@ -58,7 +59,10 @@ public class BookRepositoryJDBC implements BookDao {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newGenre);
             ps.setString(2, isbn);
-            ps.executeUpdate();
+
+            BookValidation bv = new BookValidation();
+            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
+            else { System.out.println("Couldn't find the provided ISBN "); }
         }
     }
 
@@ -68,7 +72,10 @@ public class BookRepositoryJDBC implements BookDao {
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
-            ps.executeUpdate();
+
+            BookValidation bv = new BookValidation();
+            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
+            else { System.out.println("Couldn't find the provided ISBN "); }
         }
     }
 
