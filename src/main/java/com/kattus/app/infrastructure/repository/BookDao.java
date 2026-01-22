@@ -1,5 +1,7 @@
 package main.java.com.kattus.app.infrastructure.repository;
 
+import main.java.com.kattus.app.domain.entities.Book;
+
 import java.sql.SQLException;
 
 public interface BookDao {
@@ -15,7 +17,7 @@ public interface BookDao {
     /** ===== DELETE METHODS ===== */
     void deleteBook(String isbn) throws SQLException;
 
-    /** ===== SEARCH METHODS ===== */
+    /* ===== SEARCH METHODS ===== */
     void searchBookByIsbn(String isbn) throws SQLException;
     void searchBookByTitle(String title) throws SQLException;
     void searchBookByAuthor(String author) throws SQLException;

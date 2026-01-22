@@ -8,7 +8,8 @@ public class Main {
     static void main() {
         try {
             BookRepositoryJDBC bookRepo = new BookRepositoryJDBC();
-            bookRepo.searchBookByGenre("Mystery");
+            bookRepo.insertBook("2020202020203", "Pep", "Drake", "Music");
+//            bookRepo.deleteBook("2020202020203");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }

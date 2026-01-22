@@ -8,6 +8,9 @@ public class Book {
     private String genre = "Unknown";
     private String date = "Unknown";
 
+    public Book() {
+    }
+
     public Book(String isbn, String title) {
         this.isbn = isbn;
         this.title = title;

@@ -1,11 +1,10 @@
 package main.java.com.kattus.app.infrastructure.repository;
 
+import main.java.com.kattus.app.domain.entities.Book;
+import main.java.com.kattus.app.domain.validations.BookValidations;
 import main.java.com.kattus.app.infrastructure.db.DbConnection;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 
 public class BookRepositoryJDBC implements BookDao {
 
@@ -18,13 +17,23 @@ public class BookRepositoryJDBC implements BookDao {
             ps.setString(2, title);
             ps.setString(3, author);
             ps.setString(4, genre);
-            ps.executeUpdate();
+
+            BookValidations bv = new BookValidations();
+            if(bv.bookExists(conn, title)) {
+                throw new IllegalArgumentException();
+            } else {
+                try {
+                    ps.executeUpdate();
+                } catch (SQLIntegrityConstraintViolationException e) {
+                    System.out.println("ISBN must be unique | " + e.getMessage());
+                }
+            }
         }
     }
 
     /* ===== UPDATE METHODS ===== */
     public void updateBookTitle(String newTitle, String isbn) throws SQLException {
-        String sql = "UPDATE archives_space.book SET title = ? WHERE isbn LIKE ? ";
+        String sql = "UPDATE archives_space.book SET title = ? WHERE isbn = ? ";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newTitle);
@@ -34,7 +43,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void updateBookAuthor(String newAuthor, String isbn) throws SQLException {
-        String sql = "UPDATE archives_space.book SET author = ? WHERE isbn LIKE ? ";
+        String sql = "UPDATE archives_space.book SET author = ? WHERE isbn = ? ";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newAuthor);
@@ -44,7 +53,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void updateBookGenre(String newGenre, String isbn) throws SQLException {
-        String sql = "UPDATE archives_space.book SET genre = ? WHERE isbn LIKE ? ";
+        String sql = "UPDATE archives_space.book SET genre = ? WHERE isbn = ? ";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newGenre);
@@ -55,7 +64,7 @@ public class BookRepositoryJDBC implements BookDao {
 
     /* ===== DELETE METHODS ===== */
     public void deleteBook(String isbn) throws SQLException {
-        String sql = "DELETE FROM archives_space.book WHERE isbn LIKE ?";
+        String sql = "DELETE FROM archives_space.book WHERE isbn = ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
@@ -65,7 +74,7 @@ public class BookRepositoryJDBC implements BookDao {
 
     /* ===== SEARCH METHODS ===== */
     public void searchBookByIsbn(String isbn) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE isbn LIKE ?";
+        String sql = "SELECT * FROM archives_space.book WHERE isbn = ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
@@ -83,7 +92,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void searchBookByTitle(String title) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE title LIKE ?";
+        String sql = "SELECT * FROM archives_space.book WHERE title = ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, title);
@@ -101,7 +110,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void searchBookByAuthor(String author) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE author LIKE ?";
+        String sql = "SELECT * FROM archives_space.book WHERE author = ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, author);
@@ -119,7 +128,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void searchBookByGenre(String genre) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE genre LIKE ?";
+        String sql = "SELECT * FROM archives_space.book WHERE genre = ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, genre);
