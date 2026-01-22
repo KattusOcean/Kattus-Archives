@@ -8,9 +8,10 @@ public class Main {
     static void main() {
         try {
             BookRepositoryJDBC bookRepo = new BookRepositoryJDBC();
-//            bookRepo.insertBook("2020202020203", "Pep", "Drake", "Music");
-//            bookRepo.deleteBook("2020202020203");
-            bookRepo.updateBookTitle("Guardiola", "2020202020203");
+            bookRepo.insertBook("5050505050505", "America", "Donald", "History");
+            bookRepo.updateBookTitle("nokia", "1010101010101");
+            bookRepo.updateBookGenre("religion", "2020202020203");
+            bookRepo.updateBookAuthor("DiCaprio", "3030303030303");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }

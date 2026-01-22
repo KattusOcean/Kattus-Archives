@@ -10,7 +10,7 @@ public class BookRepositoryJDBC implements BookDao {
 
     /* ===== INSERT METHODS ===== */
     public void insertBook(String isbn, String title, String author, String genre) throws SQLException {
-        String sql = "INSERT INTO archives_space.book VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO archives_space.book VALUES (UPPER(?), UPPER(?), UPPER(?), UPPER(?))";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
@@ -20,6 +20,7 @@ public class BookRepositoryJDBC implements BookDao {
 
             try {
                 ps.executeUpdate();
+                System.out.println("[+] Book inserted correctly.");
             } catch (SQLIntegrityConstraintViolationException e) {
                 System.out.println("ISBN must be unique | " + e.getMessage());
             }
@@ -28,60 +29,80 @@ public class BookRepositoryJDBC implements BookDao {
 
     /* ===== UPDATE METHODS ===== */
     public void updateBookTitle(String newTitle, String isbn) throws SQLException {
-        String sql = "UPDATE archives_space.book SET title = ? WHERE isbn = ? ";
+        String sql = "UPDATE archives_space.book SET title = UPPER(?) WHERE isbn = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newTitle);
             ps.setString(2, isbn);
 
             BookValidation bv = new BookValidation();
-            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
-            else { System.out.println("Couldn't find the provided ISBN "); }
+            if (bv.bookExists(conn, isbn)) {
+                ps.executeUpdate();
+                System.out.println("[+] Book title updated correctly.");
+            }
+            else {
+                System.out.println("Couldn't find the provided ISBN.");
+            }
         }
     }
 
     public void updateBookAuthor(String newAuthor, String isbn) throws SQLException {
-        String sql = "UPDATE archives_space.book SET author = ? WHERE isbn = ? ";
+        String sql = "UPDATE archives_space.book SET author = UPPER(?) WHERE isbn = UPPER(?) ";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newAuthor);
             ps.setString(2, isbn);
 
             BookValidation bv = new BookValidation();
-            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
-            else { System.out.println("Couldn't find the provided ISBN "); }
+            if (bv.bookExists(conn, isbn)) {
+                ps.executeUpdate();
+                System.out.println("[+] Book author updated correctly.");
+            }
+            else {
+                System.out.println("Couldn't find the provided ISBN.");
+            }
         }
     }
 
     public void updateBookGenre(String newGenre, String isbn) throws SQLException {
-        String sql = "UPDATE archives_space.book SET genre = ? WHERE isbn = ? ";
+        String sql = "UPDATE archives_space.book SET genre = UPPER(?) WHERE isbn = UPPER(?) ";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newGenre);
             ps.setString(2, isbn);
 
             BookValidation bv = new BookValidation();
-            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
-            else { System.out.println("Couldn't find the provided ISBN "); }
+            if (bv.bookExists(conn, isbn)) {
+                ps.executeUpdate();
+                System.out.println("[+] Book genre updated correctly.");
+            }
+            else {
+                System.out.println("Couldn't find the provided ISBN.");
+            }
         }
     }
 
     /* ===== DELETE METHODS ===== */
     public void deleteBook(String isbn) throws SQLException {
-        String sql = "DELETE FROM archives_space.book WHERE isbn = ?";
+        String sql = "DELETE FROM archives_space.book WHERE isbn = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
 
             BookValidation bv = new BookValidation();
-            if (bv.bookExists(conn, isbn)) { ps.executeUpdate(); }
-            else { System.out.println("Couldn't find the provided ISBN "); }
+            if (bv.bookExists(conn, isbn)) {
+                ps.executeUpdate();
+                System.out.println("[-] Book deleted correctly.");
+            }
+            else {
+                System.out.println("Couldn't find the provided ISBN.");
+            }
         }
     }
 
     /* ===== SEARCH METHODS ===== */
     public void searchBookByIsbn(String isbn) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE isbn = ?";
+        String sql = "SELECT * FROM archives_space.book WHERE isbn = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
@@ -99,7 +120,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void searchBookByTitle(String title) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE title = ?";
+        String sql = "SELECT * FROM archives_space.book WHERE title = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, title);
@@ -117,7 +138,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void searchBookByAuthor(String author) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE author = ?";
+        String sql = "SELECT * FROM archives_space.book WHERE author = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, author);
@@ -135,7 +156,7 @@ public class BookRepositoryJDBC implements BookDao {
     }
 
     public void searchBookByGenre(String genre) throws SQLException {
-        String sql = "SELECT * FROM archives_space.book WHERE genre = ?";
+        String sql = "SELECT * FROM archives_space.book WHERE genre = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, genre);

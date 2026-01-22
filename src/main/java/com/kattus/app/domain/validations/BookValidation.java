@@ -7,7 +7,6 @@ import java.sql.SQLException;
 
 public class BookValidation {
     public boolean bookExists(Connection conn, String isbn) throws SQLException {
-
         String sql = "SELECT COUNT(*) FROM archives_space.book WHERE isbn = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
