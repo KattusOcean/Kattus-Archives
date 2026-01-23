@@ -5,19 +5,20 @@ import java.sql.SQLException;
 public interface BookRepository {
 
     /** ===== INSERT METHODS ===== */
-    void insertBook(String isbn, String title, String author, String genre) throws SQLException;
+    void insert(String isbn, String title, String author, String genre) throws SQLException;
 
     /** ===== UPDATE METHODS ===== */
-    void updateBookTitle(String newTitle, String isbn) throws SQLException;
-    void updateBookAuthor(String newAuthor, String isbn) throws SQLException;
-    void updateBookGenre(String newGenre, String isbn) throws SQLException;
+    void updateTitle(String newTitle, String isbn) throws SQLException;
+    void updateAuthor(String newAuthor, String isbn) throws SQLException;
+    void updateGenre(String newGenre, String isbn) throws SQLException;
 
     /** ===== DELETE METHODS ===== */
-    void deleteBook(String isbn) throws SQLException;
+    void delete(String isbn) throws SQLException;
 
     /* ===== SEARCH METHODS ===== */
-    void searchBookByIsbn(String isbn) throws SQLException;
-    void searchBookByTitle(String title) throws SQLException;
-    void searchBookByAuthor(String author) throws SQLException;
-    void searchBookByGenre(String genre) throws SQLException;
+    void searchByIsbn(String isbn) throws SQLException;
+    void searchByTitle(String title) throws SQLException;
+    void searchByAuthor(String author) throws SQLException;
+    void searchByGenre(String genre) throws SQLException;
+    boolean existsByIsbn(String isbn) throws SQLException;
 }

@@ -1,23 +1,17 @@
 package main.java.com.kattus.app.domain.validations;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import main.java.com.kattus.app.domain.entities.Book;
 
 public class BookValidation {
-    public boolean bookExists(Connection conn, String isbn) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM archives_space.book WHERE isbn = ?";
-        try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, isbn);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                rs.next();
-                int rsCount = rs.getInt(1);
-
-                if (rsCount >= 1) { return true; }
-                else { return false; }
-            }
+    public void validate (Book book) {
+        if (book.getIsbn() == null || book.getIsbn().isBlank()) {
+            throw new IllegalArgumentException("ISBN required");
+        } else if (book.getTitle() == null || book.getTitle().isBlank()) {
+            throw new IllegalArgumentException("Title required");
+        } else if (book.getAuthor() == null || book.getAuthor().isBlank()) {
+            throw new IllegalArgumentException("Author required");
+        } else if (book.getGenre() == null || book.getGenre().isBlank()) {
+            throw new IllegalArgumentException("Genre required");
         }
     }
 }

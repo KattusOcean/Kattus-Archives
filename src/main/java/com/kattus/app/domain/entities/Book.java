@@ -6,7 +6,6 @@ public class Book {
     private String title;
     private String author = "Unknown";
     private String genre = "Unknown";
-    private String date = "Unknown";
 
     public Book() {
     }
@@ -16,12 +15,11 @@ public class Book {
         this.title = title;
     }
 
-    public Book(String isbn, String title, String author, String genre, String date) {
+    public Book(String isbn, String title, String author, String genre) {
         this.isbn = isbn;
         this.title = title;
         this.author = author;
         this.genre = genre;
-        this.date = date;
     }
 
     public String getIsbn() {
@@ -56,17 +54,9 @@ public class Book {
         this.genre = genre;
     }
 
-    public String getDate() {
-        return date;
-    }
-
-    public void setDate(String date) {
-        this.date = date;
-    }
-
     @Override
     public String toString() {
         return "ISBN = " + isbn + " | Title = " + title +  " | Author = " + author +
-                " | Genre = " + genre + " | Date = " + date;
+                " | Genre = " + genre;
     }
 }
