@@ -1,12 +1,11 @@
 package main.java.com.kattus.app.infrastructure.repository;
 
-import main.java.com.kattus.app.domain.exceptions.BookExistsException;
 import main.java.com.kattus.app.domain.validations.BookValidation;
 import main.java.com.kattus.app.infrastructure.db.DbConnection;
 
 import java.sql.*;
 
-public class BookRepositoryJDBC implements BookDao {
+public class BookRepositoryJDBC implements BookRepository {
 
     /* ===== INSERT METHODS ===== */
     public void insertBook(String isbn, String title, String author, String genre) throws SQLException {

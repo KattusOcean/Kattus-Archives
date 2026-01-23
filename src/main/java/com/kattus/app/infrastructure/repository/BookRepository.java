@@ -1,10 +1,8 @@
 package main.java.com.kattus.app.infrastructure.repository;
 
-import main.java.com.kattus.app.domain.entities.Book;
-
 import java.sql.SQLException;
 
-public interface BookDao {
+public interface BookRepository {
 
     /** ===== INSERT METHODS ===== */
     void insertBook(String isbn, String title, String author, String genre) throws SQLException;
