@@ -1,24 +1,24 @@
 package main.java.com.kattus.app.infrastructure.repository;
 
-import java.sql.SQLException;
-
 public interface BookRepository {
 
     /** ===== INSERT METHODS ===== */
-    void insert(String isbn, String title, String author, String genre) throws SQLException;
+    void insert(String isbn, String title, String author, String genre);
 
     /** ===== UPDATE METHODS ===== */
-    void updateTitle(String newTitle, String isbn) throws SQLException;
-    void updateAuthor(String newAuthor, String isbn) throws SQLException;
-    void updateGenre(String newGenre, String isbn) throws SQLException;
+    void updateTitle(String newTitle, String isbn);
+    void updateAuthor(String newAuthor, String isbn);
+    void updateGenre(String newGenre, String isbn);
 
     /** ===== DELETE METHODS ===== */
-    void delete(String isbn) throws SQLException;
+    void delete(String isbn);
 
     /* ===== SEARCH METHODS ===== */
-    void searchByIsbn(String isbn) throws SQLException;
-    void searchByTitle(String title) throws SQLException;
-    void searchByAuthor(String author) throws SQLException;
-    void searchByGenre(String genre) throws SQLException;
-    boolean existsByIsbn(String isbn) throws SQLException;
+    void searchByIsbn(String isbn);
+    void searchByTitle(String title);
+    void searchByAuthor(String author);
+    void searchByGenre(String genre);
+
+    /* ===== CHECK METHODS ===== */
+    boolean existsByIsbn(String isbn);
 }

@@ -7,14 +7,6 @@ public class Book {
     private String author = "Unknown";
     private String genre = "Unknown";
 
-    public Book() {
-    }
-
-    public Book(String isbn, String title) {
-        this.isbn = isbn;
-        this.title = title;
-    }
-
     public Book(String isbn, String title, String author, String genre) {
         this.isbn = isbn;
         this.title = title;
@@ -56,7 +48,6 @@ public class Book {
 
     @Override
     public String toString() {
-        return "ISBN = " + isbn + " | Title = " + title +  " | Author = " + author +
-                " | Genre = " + genre;
+        return "ISBN = " + isbn + " | Title = " + title +  " | Author = " + author + " | Genre = " + genre;
     }
 }

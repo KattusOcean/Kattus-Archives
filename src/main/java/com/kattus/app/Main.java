@@ -1,19 +1,17 @@
 package main.java.com.kattus.app;
 
-import main.java.com.kattus.app.infrastructure.repository.BookRepositoryJDBC;
-
-import java.sql.SQLException;
+import main.java.com.kattus.app.presentation.config.DependencyConfig;
+import main.java.com.kattus.app.presentation.controller.BookController;
 
 public class Main {
     static void main() {
-        try {
-            BookRepositoryJDBC bookRepo = new BookRepositoryJDBC();
-            bookRepo.insertBook("5050505050505", "America", "Donald", "History");
-            bookRepo.updateBookTitle("nokia", "1010101010101");
-            bookRepo.updateBookGenre("religion", "2020202020203");
-            bookRepo.updateBookAuthor("DiCaprio", "3030303030303");
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
+        DependencyConfig dc = new DependencyConfig();
+        BookController bc = dc.bc();
+        // Works good
+        bc.createBook("9090909090909", "Wetz Dreams", "JCole", "Music");
+        bc.deleteBook("9090909090909", "Wetz Dreams", "JCole", "Music");
+
+        // Gives error
+        bc.deleteBook("9090909090909", "Wetz Dreams", "JCole", "Music");
     }
 }
