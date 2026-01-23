@@ -1,6 +1,5 @@
 package main.java.com.kattus.app.infrastructure.repository;
 
-import main.java.com.kattus.app.domain.validations.BookValidation;
 import main.java.com.kattus.app.infrastructure.db.DbConnection;
 
 import java.sql.*;
