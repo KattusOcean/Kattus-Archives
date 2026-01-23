@@ -5,8 +5,12 @@ import main.java.com.kattus.app.presentation.controller.BookController;
 
 public class Main {
     static void main() {
+        // Calls DependencyConfig file
         DependencyConfig dc = new DependencyConfig();
+
+        // Creates a new BookController using the DependencyConfig constructor (that includes BookService)
         BookController bc = dc.bc();
+
         // Works good
         bc.createBook("9090909090909", "Wetz Dreams", "JCole", "Music");
         bc.deleteBook("9090909090909", "Wetz Dreams", "JCole", "Music");

@@ -7,7 +7,15 @@ import java.sql.*;
 public class BookRepositoryJDBC implements BookRepository {
 
     /* ===== INSERT METHODS ===== */
-    public void insert(String isbn, String title, String author, String genre) {
+
+    /**
+     * Inserts the book in the database
+     * @param isbn
+     * @param title
+     * @param author
+     * @param genre
+     */
+    public void insertBook(String isbn, String title, String author, String genre) {
         String sql = "INSERT INTO archives_space.book VALUES (UPPER(?), UPPER(?), UPPER(?), UPPER(?))";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -28,7 +36,13 @@ public class BookRepositoryJDBC implements BookRepository {
     }
 
     /* ===== UPDATE METHODS ===== */
-    public void updateTitle(String newTitle, String isbn) {
+
+    /**
+     * Updates book title in the database
+     * @param newTitle
+     * @param isbn
+     */
+    public void updateBookTitle(String newTitle, String isbn) {
         String sql = "UPDATE archives_space.book SET title = UPPER(?) WHERE isbn = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -41,7 +55,12 @@ public class BookRepositoryJDBC implements BookRepository {
         }
     }
 
-    public void updateAuthor(String newAuthor, String isbn) {
+    /**
+     * Updates book author in the database
+     * @param newAuthor
+     * @param isbn
+     */
+    public void updateBookAuthor(String newAuthor, String isbn) {
         String sql = "UPDATE archives_space.book SET author = UPPER(?) WHERE isbn = UPPER(?) ";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -54,7 +73,12 @@ public class BookRepositoryJDBC implements BookRepository {
         }
     }
 
-    public void updateGenre(String newGenre, String isbn) {
+    /**
+     * Updates book genre in the database
+     * @param newGenre
+     * @param isbn
+     */
+    public void updateBookGenre(String newGenre, String isbn) {
         String sql = "UPDATE archives_space.book SET genre = UPPER(?) WHERE isbn = UPPER(?) ";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -68,7 +92,12 @@ public class BookRepositoryJDBC implements BookRepository {
     }
 
     /* ===== DELETE METHODS ===== */
-    public void delete(String isbn) {
+
+    /**
+     * Deletes the book in the database
+     * @param isbn
+     */
+    public void deleteBook(String isbn) {
         String sql = "DELETE FROM archives_space.book WHERE isbn = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -81,7 +110,12 @@ public class BookRepositoryJDBC implements BookRepository {
     }
 
     /* ===== SEARCH METHODS ===== */
-    public void searchByIsbn(String isbn) {
+
+    /**
+     * Searches a book in the database by its isbn
+     * @param isbn
+     */
+    public void searchBookByIsbn(String isbn) {
         String sql = "SELECT * FROM archives_space.book WHERE isbn = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -101,7 +135,11 @@ public class BookRepositoryJDBC implements BookRepository {
         }
     }
 
-    public void searchByTitle(String title) {
+    /**
+     * Searches the books in the database named like the given title
+     * @param title
+     */
+    public void searchBookByTitle(String title) {
         String sql = "SELECT * FROM archives_space.book WHERE title = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -121,7 +159,11 @@ public class BookRepositoryJDBC implements BookRepository {
         }
     }
 
-    public void searchByAuthor(String author) {
+    /**
+     * Searches the books in the database named like the given author
+     * @param author
+     */
+    public void searchBookByAuthor(String author) {
         String sql = "SELECT * FROM archives_space.book WHERE author = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -141,7 +183,11 @@ public class BookRepositoryJDBC implements BookRepository {
         }
     }
 
-    public void searchByGenre(String genre) {
+    /**
+     * Searches the books in the database named like the given genre
+     * @param genre
+     */
+    public void searchBookByGenre(String genre) {
         String sql = "SELECT * FROM archives_space.book WHERE genre = UPPER(?)";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -162,7 +208,13 @@ public class BookRepositoryJDBC implements BookRepository {
     }
 
     /* ===== CHECK METHODS ===== */
-    public boolean existsByIsbn(String isbn) {
+
+    /**
+     * Checks if the book exists in the database by the isbn
+     * @param isbn
+     * @return
+     */
+    public boolean bookExistsByIsbn(String isbn) {
         String sql = "SELECT COUNT(*) FROM archives_space.book WHERE isbn = ?";
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {

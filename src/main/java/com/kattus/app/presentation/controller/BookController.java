@@ -11,10 +11,26 @@ public class BookController {
         this.bs = bs;
     }
 
+    /**
+     * Creates a new class with the same attributes as the original Book class
+     * and calls a method to create an original Book class using the copied attributes
+     * @param isbn
+     * @param title
+     * @param author
+     * @param genre
+     */
     public void createBook(String isbn, String title, String author, String genre) {
         bs.addBook(new BookDTO(isbn, title, author, genre));
     }
 
+    /**
+     * Creates a new class with the same attributes as the original Book class
+     * and calls a method to delete the original class using the copied attributes
+     * @param isbn
+     * @param title
+     * @param author
+     * @param genre
+     */
     public void deleteBook(String isbn, String title, String author, String genre) {
         bs.deleteBook(new BookDTO(isbn, title, author, genre));
     }
