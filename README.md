@@ -5,9 +5,9 @@
 A personal library to have accountability of the books I read.
 ## 🎓️ Appendix
 
-This is my first proyect (even if it is not so large or complex) and for it I also used for the first time a layered structure (for study purposes).
+This is my first project (even if it is not so large or complex) and for it I also used for the first time a layered structure (for study purposes).
 
-This proyect was developed using Java + Oracle SQL + Docker
+This project was developed using Java + Oracle SQL + Docker
 ## ⚙️ Tech Stack
 
 **Client:** Java
@@ -21,7 +21,7 @@ This proyect was developed using Java + Oracle SQL + Docker
 - Build and use Docker compose
 
 **General:**
-- Create a proyect using a layered architecture
+- Create a project using a layered architecture
 - Write a "good" readme
 
 **Java:**
@@ -31,7 +31,7 @@ This proyect was developed using Java + Oracle SQL + Docker
 - Use interfaces (DAO) as a template for the SQL queries methods
 
 **Git & Github:**
-- Manage the proyect with git (commit, branch, merge, etc)
+- Manage the project with git (commit, branch, merge, etc)
 - Guide myself through Github
 
 
