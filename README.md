@@ -36,5 +36,6 @@ This project was developed using Java + Oracle SQL + Docker
 
 
 ## 🎲 Demo
-
-![Demo](/assets/kattus-archives.mp4)
+https://github.com/user-attachments/assets/0f697699-af53-4301-87f4-e0446450e035
+---
+![Demo](assets/kattus-archives.gif)
