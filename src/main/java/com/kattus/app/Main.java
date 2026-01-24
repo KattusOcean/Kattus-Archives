@@ -34,7 +34,9 @@ public class Main {
         System.out.println();
 
         System.out.println("----- UPDATE BOOK GENRE -----");
-        bc.updateBookGenre("4040404040404", "SubAtomic habits", "james Clear", "self help");
+        bc.updateBookTitle("4040404040404", "SubAtomic habits", "james Clear", "self help");
+        bc.updateBookAuthor("4040404040404", "Atomic habits", "Clear james", "self help");
+        bc.updateBookGenre("4040404040404", "Atomic habits", "james Clear", "Geography");
         System.out.println("--------------------------------------------");
         System.out.println("----- EVERY BOOK 3 -----");
         bc.showBooks();
