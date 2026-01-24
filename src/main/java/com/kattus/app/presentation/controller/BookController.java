@@ -34,4 +34,16 @@ public class BookController {
     public void deleteBook(String isbn, String title, String author, String genre) {
         bs.deleteBook(new BookDTO(isbn, title, author, genre));
     }
+
+    public void updateBookTitle(String isbn, String newTitle, String author, String genre) {
+        bs.updateBookTitle(new BookDTO(isbn, newTitle, author, genre));
+    }
+
+    public void updateBookAuthor(String isbn, String title, String newAuthor, String genre) {
+        bs.updateBookAuthor(new BookDTO(isbn, title, newAuthor, genre));
+    }
+
+    public void updateBookGenre(String isbn, String title, String author, String newGenre) {
+        bs.updateBookGenre(new BookDTO(isbn, title, author, newGenre));
+    }
 }

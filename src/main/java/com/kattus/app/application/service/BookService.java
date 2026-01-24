@@ -5,20 +5,23 @@ import main.java.com.kattus.app.domain.exceptions.BookDoesNotExistException;
 import main.java.com.kattus.app.domain.exceptions.BookExistsException;
 import main.java.com.kattus.app.domain.validations.BookValidation;
 import main.java.com.kattus.app.infrastructure.repository.BookRepository;
+import main.java.com.kattus.app.presentation.view.BookConsoleView;
 
 public class BookService {
 
     private final BookRepository repository;
     private final BookValidation validation;
+    private final BookConsoleView consoleView;
 
     /**
      * Class constructor
      * @param repository
      * @param validation
      */
-    public BookService(BookRepository repository, BookValidation validation) {
+    public BookService(BookRepository repository, BookValidation validation, BookConsoleView consoleView) {
         this.repository = repository;
         this.validation = validation;
+        this.consoleView = consoleView;
     }
 
     /* ===== ADD METHOD ===== */
@@ -29,7 +32,7 @@ public class BookService {
      */
     public void addBook(BookDTO bdto) {
 
-        if (repository.existsByIsbn(bdto.getIsbn())) {
+        if (repository.bookExistsByIsbn(bdto.getIsbn())) {
             throw new BookExistsException("Book already exist!");
         }
 
@@ -37,7 +40,8 @@ public class BookService {
             throw new IllegalArgumentException("ISBN required!");
         }
 
-        repository.insert(bdto.getIsbn(), bdto.getTitle(), bdto.getAuthor(), bdto.getGenre());
+        repository.insertBook(bdto.getIsbn(), bdto.getTitle(), bdto.getAuthor(), bdto.getGenre());
+        consoleView.bookInsertedCorrectly();
     }
 
     /* ===== DELETE METHOD ===== */
@@ -47,7 +51,7 @@ public class BookService {
      * @param bdto
      */
     public void deleteBook(BookDTO bdto) {
-        if (!repository.existsByIsbn(bdto.getIsbn())) {
+        if (!repository.bookExistsByIsbn(bdto.getIsbn())) {
             throw new BookDoesNotExistException("Book does not exist!");
         }
 
@@ -55,7 +59,8 @@ public class BookService {
             throw new IllegalArgumentException("ISBN required!");
         }
 
-        repository.delete(bdto.getIsbn());
+        repository.deleteBook(bdto.getIsbn());
+        consoleView.bookDeletedCorrectly();
     }
 
     /* ===== UPDATE METHODS ===== */
@@ -65,7 +70,16 @@ public class BookService {
      * @param bdto
      */
     public void updateBookTitle(BookDTO bdto) {
+        if (!repository.bookExistsByIsbn(bdto.getIsbn())) {
+            throw new BookDoesNotExistException("Book does not exist!");
+        }
 
+        if (!validation.isBookValid(bdto)) {
+            throw new IllegalArgumentException("ISBN required!");
+        }
+
+        repository.updateBookTitle(bdto.getTitle(), bdto.getIsbn());
+        consoleView.bookTitleUpdatedCorrectly();
     }
 
     /**
@@ -74,7 +88,16 @@ public class BookService {
      * @param bdto
      */
     public void updateBookAuthor(BookDTO bdto) {
+        if (!repository.bookExistsByIsbn(bdto.getIsbn())) {
+            throw new BookDoesNotExistException("Book does not exist!");
+        }
 
+        if (!validation.isBookValid(bdto)) {
+            throw new IllegalArgumentException("ISBN required!");
+        }
+
+        repository.updateBookAuthor(bdto.getAuthor(), bdto.getIsbn());
+        consoleView.bookAuthorUpdatedCorrectly();
     }
 
     /**
@@ -83,6 +106,15 @@ public class BookService {
      * @param bdto
      */
     public void updateBookGenre(BookDTO bdto) {
+        if (!repository.bookExistsByIsbn(bdto.getIsbn())) {
+            throw new BookDoesNotExistException("Book does not exist!");
+        }
 
+        if (!validation.isBookValid(bdto)) {
+            throw new IllegalArgumentException("ISBN required!");
+        }
+
+        repository.updateBookGenre(bdto.getGenre(), bdto.getIsbn());
+        consoleView.bookGenreUpdatedCorrectly();
     }
 }

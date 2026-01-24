@@ -11,6 +11,8 @@ public class Main {
         // Creates a new BookController using the DependencyConfig constructor (that includes BookService)
         BookController bc = dc.bc();
 
+        bc.updateBookGenre("3030303030303", "titanic", "DiCaprio", "Filmography");
+
         // Works good
         bc.createBook("9090909090909", "Wetz Dreams", "JCole", "Music");
         bc.deleteBook("9090909090909", "Wetz Dreams", "JCole", "Music");

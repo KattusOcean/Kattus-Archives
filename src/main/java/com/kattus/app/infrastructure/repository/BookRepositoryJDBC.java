@@ -7,7 +7,6 @@ import java.sql.*;
 public class BookRepositoryJDBC implements BookRepository {
 
     /* ===== INSERT METHODS ===== */
-
     /**
      * Inserts the book in the database
      * @param isbn
@@ -26,17 +25,16 @@ public class BookRepositoryJDBC implements BookRepository {
 
             try {
                 ps.executeUpdate();
-                System.out.println("[+] Book inserted correctly.");
             } catch (SQLIntegrityConstraintViolationException e) {
-                System.out.println("ISBN must be unique | " + e.getMessage());
+                throw new SQLIntegrityConstraintViolationException();
             }
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
     }
 
     /* ===== UPDATE METHODS ===== */
-
     /**
      * Updates book title in the database
      * @param newTitle
@@ -48,8 +46,8 @@ public class BookRepositoryJDBC implements BookRepository {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newTitle);
             ps.setString(2, isbn);
-
             ps.executeUpdate();
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
@@ -66,8 +64,8 @@ public class BookRepositoryJDBC implements BookRepository {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newAuthor);
             ps.setString(2, isbn);
-
             ps.executeUpdate();
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
@@ -84,15 +82,14 @@ public class BookRepositoryJDBC implements BookRepository {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newGenre);
             ps.setString(2, isbn);
-
             ps.executeUpdate();
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
     }
 
     /* ===== DELETE METHODS ===== */
-
     /**
      * Deletes the book in the database
      * @param isbn
@@ -102,15 +99,14 @@ public class BookRepositoryJDBC implements BookRepository {
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
-
             ps.executeUpdate();
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
     }
 
     /* ===== SEARCH METHODS ===== */
-
     /**
      * Searches a book in the database by its isbn
      * @param isbn
@@ -130,6 +126,7 @@ public class BookRepositoryJDBC implements BookRepository {
                     System.out.println(rsIsbn + " | " + rsTitle + " | " + rsAuthor + " | " + rsGenre);
                 }
             }
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
@@ -154,6 +151,7 @@ public class BookRepositoryJDBC implements BookRepository {
                     System.out.println(rsIsbn + " | " + rsTitle + " | " + rsAuthor + " | " + rsGenre);
                 }
             }
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
@@ -178,6 +176,7 @@ public class BookRepositoryJDBC implements BookRepository {
                     System.out.println(rsIsbn + " | " + rsTitle + " | " + rsAuthor + " | " + rsGenre);
                 }
             }
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
@@ -202,6 +201,7 @@ public class BookRepositoryJDBC implements BookRepository {
                     System.out.println(rsIsbn + " | " + rsTitle + " | " + rsAuthor + " | " + rsGenre);
                 }
             }
+
         } catch (SQLException e) {
             System.out.println(e.getMessage());;
         }
@@ -227,6 +227,7 @@ public class BookRepositoryJDBC implements BookRepository {
                 if (rsCount >= 1) { return true; }
                 else { return false; }
             }
+
         } catch (SQLException e) {
             return true;
         }
