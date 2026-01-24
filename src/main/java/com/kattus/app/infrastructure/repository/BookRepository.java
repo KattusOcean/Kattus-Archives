@@ -14,6 +14,7 @@ public interface BookRepository {
     void deleteBook(String isbn);
 
     /* ===== SEARCH METHODS ===== */
+    void searchAllBooks();
     void searchBookByIsbn(String isbn);
     void searchBookByTitle(String title);
     void searchBookByAuthor(String author);

@@ -107,6 +107,25 @@ public class BookRepositoryJDBC implements BookRepository {
     }
 
     /* ===== SEARCH METHODS ===== */
+    public void searchAllBooks() {
+        String sql = "SELECT * FROM archives_space.book ORDER BY isbn";
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String rsIsbn = rs.getString(1);
+                String rsTitle = rs.getString(2);
+                String rsAuthor = rs.getString(3);
+                String rsGenre = rs.getString(4);
+                System.out.println(rsIsbn + " | " + rsTitle + " | " + rsAuthor + " | " + rsGenre);
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
     /**
      * Searches a book in the database by its isbn
      * @param isbn

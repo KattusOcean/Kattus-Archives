@@ -11,6 +11,7 @@ public class BookController {
         this.bs = bs;
     }
 
+    /* ===== CREATE METHOD ===== */
     /**
      * Creates a new class with the same attributes as the original Book class
      * and calls a method to create an original Book class using the copied attributes
@@ -23,6 +24,7 @@ public class BookController {
         bs.addBook(new BookDTO(isbn, title, author, genre));
     }
 
+    /* ===== DELETE METHOD ===== */
     /**
      * Creates a new class with the same attributes as the original Book class
      * and calls a method to delete the original class using the copied attributes
@@ -35,6 +37,7 @@ public class BookController {
         bs.deleteBook(new BookDTO(isbn, title, author, genre));
     }
 
+    /* ===== UPDATE METHODS ===== */
     public void updateBookTitle(String isbn, String newTitle, String author, String genre) {
         bs.updateBookTitle(new BookDTO(isbn, newTitle, author, genre));
     }
@@ -45,5 +48,26 @@ public class BookController {
 
     public void updateBookGenre(String isbn, String title, String author, String newGenre) {
         bs.updateBookGenre(new BookDTO(isbn, title, author, newGenre));
+    }
+
+    /* ===== SHOW METHODS ===== */
+    public void showBooks() {
+        bs.showAllBooks();
+    }
+
+    public void showBookByIsbn(String isbn, String title, String author, String genre) {
+        bs.showBookByIsbn(new BookDTO(isbn, title, author, genre));
+    }
+
+    public void showBookByTitle(String isbn, String title, String author, String genre) {
+        bs.showBookByTitle(new BookDTO(isbn, title, author, genre));
+    }
+
+    public void showBookByAuthor(String isbn, String title, String author, String genre) {
+        bs.showBooksByAuthor(new BookDTO(isbn, title, author, genre));
+    }
+
+    public void showBookByGenre(String isbn, String title, String author, String genre) {
+        bs.showBooksByGenre(new BookDTO(isbn, title, author, genre));
     }
 }

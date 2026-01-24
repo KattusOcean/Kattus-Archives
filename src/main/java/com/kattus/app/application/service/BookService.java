@@ -117,4 +117,24 @@ public class BookService {
         repository.updateBookGenre(bdto.getGenre(), bdto.getIsbn());
         consoleView.bookGenreUpdatedCorrectly();
     }
+
+    public void showAllBooks() {
+        repository.searchAllBooks();
+    }
+
+    public void showBookByIsbn(BookDTO bdto) {
+        repository.searchBookByIsbn(bdto.getIsbn());
+    }
+
+    public void showBookByTitle(BookDTO bdto) {
+        repository.searchBookByTitle(bdto.getTitle());
+    }
+
+    public void showBooksByAuthor(BookDTO bdto) {
+        repository.searchBookByAuthor(bdto.getAuthor());
+    }
+
+    public void showBooksByGenre(BookDTO bdto) {
+        repository.searchBookByGenre(bdto.getGenre());
+    }
 }

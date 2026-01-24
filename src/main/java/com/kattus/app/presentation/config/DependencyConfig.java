@@ -5,6 +5,7 @@ import main.java.com.kattus.app.domain.validations.BookValidation;
 import main.java.com.kattus.app.infrastructure.repository.BookRepository;
 import main.java.com.kattus.app.infrastructure.repository.BookRepositoryJDBC;
 import main.java.com.kattus.app.presentation.controller.BookController;
+import main.java.com.kattus.app.presentation.view.BookConsoleView;
 
 public class DependencyConfig {
     /**
@@ -14,7 +15,8 @@ public class DependencyConfig {
     public BookService bs () {
         BookRepository br = new BookRepositoryJDBC();
         BookValidation bv = new BookValidation();
-        return new BookService(br, bv);
+        BookConsoleView bcv = new BookConsoleView();
+        return new BookService(br, bv, bcv);
     }
 
     /**
