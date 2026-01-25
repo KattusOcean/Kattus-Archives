@@ -6,7 +6,7 @@ services:
       - "1521:1521"
       - "5500:5500"
     environment:
-      ORACLE_PWD: "Qwertyu_8"
+      ORACLE_PWD: ${ORACLE_PWD}
     volumes:
       - "oracle-xe-data:/opt/oracle/oradata"
 
